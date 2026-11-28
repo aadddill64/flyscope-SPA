@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="FlyScope - a single page travel booking app built with HTML, CSS and JavaScript.">
+<title>FlyScope</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo"><svg viewBox="0 0 40 40"><path d="M14 36C6 28 4 22 6 14 8 6 18 3 24 8c5 4 3 12-2 16-3 3-6 8-8 12z" fill="#1565ff"/><path d="M12 18l22-9-3 4 5-1-9 8-3 8-3-6z" fill="none" stroke="#1565ff" stroke-width="2" stroke-linejoin="round"/></svg>FlyScope</div>
+  <div class="grp">Basic</div>
+  <a class="nav" href="#/" data-link><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor"/></svg><span>Overview</span></a>
+  <a class="nav" href="#/bookings" data-link><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>My Booking</span><em class="bd" data-count="bookings"></em></a>
+  <a class="nav" href="#/favorites" data-link><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg><span>Favorite</span><em class="bd" data-count="fav"></em></a>
+  <a class="nav" href="#/payment" data-link><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5v3h-5z"/></svg><span>Payment</span></a>
+  <div class="grp">Support</div>
+  <a class="nav x" href="#/help" data-link><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span>Help</span></a>
+  <a class="nav" href="#/rewards" data-link><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 5h18v4H3zM12 5v15"/></svg><span>Rewards</span></a>
+  <a class="nav" href="#/settings" data-link><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3l2 2.5 3-.5.8 3 2.7 1.5-1 3 1 3-2.7 1.5-.8 3-3-.5L12 21l-2-2.5-3 .5-.8-3L3.5 14.5l1-3-1-3L6.2 7l.8-3 3 .5z"/></svg><span>Setting</span></a>
+  <button class="nav logout" id="lo"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg><span>Log Out</span></button>
+</aside>
+<main>
+<header>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search places, e.g. Bali" aria-label="Search places" autocomplete="off"></label>
+  <div class="sp"></div>
+  <button class="ib" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><i></i></button>
+  <button class="ib" id="tg" data-theme-toggle aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg></button>
+  <div class="me"><div class="av">A</div><div><b>Arpit Shah</b><small>arpirsha55@gmail.com</small></div></div>
+</header>
+<div class="wrap"><div id="view" tabindex="-1" aria-live="polite"></div></div>
+</main>
+</div>
+<div id="dlg" class="ov" hidden><div class="mdl" role="dialog" aria-modal="true" aria-label="Confirm booking"><h2>Confirm booking</h2><div id="bs"></div><form id="bf"><label class="f"><span>Full name</span><input id="pn" value="Arpit Shah" required></label><label class="f"><span>Email</span><input id="pe" type="email" value="arpirsha55@gmail.com" required></label><label class="f"><span>Payment method</span><select id="pm"><option>UPI</option><option>Credit / Debit card</option><option>Pay at property</option></select></label><div class="acts"><button type="button" class="go out" id="cx">Cancel</button><button class="go">Confirm</button></div></form></div></div>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:24px">FlyScope needs JavaScript to run.</p></noscript>
+
+<!-- Home page markup: cloned by the router so the HTML stays in the HTML file -->
+<template id="tpl-home">
+<section class="hero"><i style="width:340px;height:110px;left:-40px;top:60px"></i><i style="width:300px;height:100px;right:-30px;top:30px"></i>
+    <h1>Your Trip Starts Here</h1>
+    <p>Your all-in-one dashboard for booking, managing, and tracking flights with ease.</p>
+    <svg class="plane" viewBox="0 0 1100 260" aria-hidden="true"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset="1" stop-color="#c9d3e0"/></linearGradient></defs><path d="M20 70L520 150V195L20 100z" fill="url(#w)"/><path d="M1080 70L580 150V195L1080 100z" fill="url(#w)"/><ellipse cx="550" cy="170" rx="84" ry="102" fill="#eef2f8"/><path d="M503 100q47-32 94 0l-9 26h-76z" fill="#2a3547"/><circle cx="410" cy="218" r="36" fill="#6b7685"/><circle cx="690" cy="218" r="36" fill="#6b7685"/></svg>
+  </section>
+  <div class="panel"><div class="tabs"><button class="tab" id="tFlight"><svg viewBox="0 0 24 24"><path d="M3 13l18-9-4 16-5-6-4 3v-5z"/></svg>Flight</button><button class="tab on" id="tHotel"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="10" height="18"/><path d="M15 9h4v12h-4M8 8h4M8 12h4M8 16h4"/></svg>Hotel</button></div>
+  <div class="form" id="form"></div></div>
+  
+  <section class="card"><h2>Travelers Spot</h2>
+    <div class="row"><div class="chips" id="chips"><button class="chip on" data-k="popular">Popular</button><button class="chip" data-k="near">Near Me</button><button class="chip" data-k="offers">Special Offers</button></div><button class="see" id="seeall">See All</button></div>
+    <div class="spots" id="spots"></div></section>
+  <div class="lower">
+    <section class="card"><div class="row"><h2>Travelers Spot</h2><div class="arr"><button aria-label="Previous" id="pv">‹</button><button aria-label="Next" id="nx">›</button></div></div><div class="mini" id="mini"></div></section>
+    <section class="card"><div class="row"><h2>Special Offer</h2><button class="see" id="seeo">See All</button></div><div class="offer"><i id="oi"></i><div><b>Up To 25% Discount</b><small>On beach resorts this month</small></div></div></section>
+  </div>
+</template>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/router.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
